@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://facts.considersentience.ai/sitemap.xml

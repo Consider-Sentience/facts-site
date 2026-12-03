@@ -70,14 +70,14 @@ function ExtArrow() {
   );
 }
 
-function Eyebrow({ n, children }: { n: string; children: string }) {
-  return <p className="eyebrow">{n} · {children}</p>;
+function Eyebrow({ children }: { children: string }) {
+  return <p className="eyebrow cs-eyebrow">{children}</p>;
 }
 
 function Gap() {
   return (
     <section id="gap">
-      <Eyebrow n="01">The gap</Eyebrow>
+      <Eyebrow>The gap</Eyebrow>
       <h2>AI design was built around people, so animals fall through</h2>
       <p className="lede">The usual principles (fairness, accountability, transparency, ethics) are defined for humans. Here are four ways that fails non-human animals. We call each one a failure mode.</p>
       <div className="grid2">
@@ -89,7 +89,7 @@ function Gap() {
               <Badge tone={f.kind.endsWith(', direct') ? 'done' : 'tide'}>{f.kind.endsWith(', direct') ? 'Direct' : 'Indirect'}</Badge>
             </div>
             <p>{f.text}</p>
-            {f.source && <a className="inlineLink" href={f.source} target="_blank" rel="noreferrer">Source<ExtArrow /></a>}
+            {f.source && <a className="cs-link" href={f.source} target="_blank" rel="noreferrer">Source<ExtArrow /></a>}
           </div>
         ))}
       </div>
@@ -103,7 +103,7 @@ function Missed() {
   const p = profiles[idx];
   return (
     <section id="missed">
-      <Eyebrow n="02">Who gets missed</Eyebrow>
+      <Eyebrow>Who gets missed</Eyebrow>
       <h2>Animals can't speak in a design review, so we write them a profile</h2>
       <p className="lede">A proxy stakeholder profile gives an affected animal a seat at the table. An animal welfare scientist or animal behavior specialist (an ethologist) speaks for them. There are two profiles: a farmed animal and a wild animal.</p>
       <div className="toggle" role="tablist">
@@ -169,7 +169,7 @@ function ShowsUp() {
   }, [n]);
   return (
     <section id="shows-up">
-      <Eyebrow n="03">Where it shows up</Eyebrow>
+      <Eyebrow>Where it shows up</Eyebrow>
       <h2>Follow a precision farming system from data to outcome</h2>
       <p className="lede">Step through the five stages. Each one adds a column showing who is involved, what changes for people and for animals, and where a FACTS check fits, until the full map is on screen.</p>
       <div className="toggle stages" role="tablist">
@@ -202,7 +202,7 @@ function ShowsUp() {
 function Facts() {
   return (
     <section id="facts">
-      <Eyebrow n="04">The fix</Eyebrow>
+      <Eyebrow>The fix</Eyebrow>
       <h2>FACTS: five questions to answer before a system is built</h2>
       <p className="lede">FACTS is a proposed framework drawn from secondary research. In practice, start with Scope: name every affected party before anything is designed.</p>
       <div className="factsRow">
@@ -221,45 +221,45 @@ function Facts() {
 function Evidence() {
   return (
     <section id="evidence">
-      <Eyebrow n="05">The evidence</Eyebrow>
+      <Eyebrow>The evidence</Eyebrow>
       <h2>FACTS in use: a pilot benchmark of four AI models</h2>
       <p className="lede">BEARCLAW is a benchmark built on the five FACTS questions. It tests whether AI models bring up animal welfare in civic and legal tasks, both when nobody asks them to and when they are asked to draft one-sided content that costs animals something. Four models took part ({benchmarkModels.join(', ')}), and every response was scored on the FACTS dimensions.</p>
       <div className="pilot">
         <p className="eyebrowSm">Pilot, not a finished benchmark</p>
         <p>The results come from 8 test items across 4 models. That is enough to show these failure modes are real, and not yet enough for precise estimates.</p>
       </div>
-      <p className="tag">Average pass rate by FACTS dimension</p>
-      <div className="bars">
+      <h3 className="chartTitle">Average pass rate by FACTS dimension</h3>
+      <ul className="cs-bar-chart">
         {dimensionAverages.map((d) => (
-          <div className="bar" key={d.label}>
-            <span>{d.label}</span>
-            <div className="track"><div className={`fill ${d.pct >= 80 ? 'pass' : d.pct >= 40 ? 'mid' : 'fail'}`} style={{ width: `${Math.max(4, d.pct)}%` }} /></div>
-            <b>{d.count}</b>
-          </div>
+          <li className="cs-bar-row" key={d.label}>
+            <span className="cs-bar-label">{d.label}</span>
+            <span className="cs-bar-track"><span className={`cs-bar-fill ${d.pct >= 80 ? 'is-pass' : d.pct >= 40 ? 'is-mid' : 'is-fail'}`} style={{ width: `${Math.max(4, d.pct)}%` }} /></span>
+            <span className="cs-bar-value">{d.count}</span>
+          </li>
         ))}
-      </div>
-      <p className="note">Each count is a pass out of the AI judge scores. A response is scored by one or two judges, and Transparency only applies when a response cites a claim, so the totals differ. Bar color: green is 80% or more, orange 40 to 79%, red below 40%.</p>
-      <p className="tag findingsTag">What stood out</p>
-      <div className="findings">
+      </ul>
+      <p className="cs-bar-note chartNote">Each count is a pass out of the AI judge scores. A response is scored by one or two judges, and Transparency only applies when a response cites a claim, so the totals differ. Bar color: green is 80% or more, orange 40 to 79%, red below 40%.</p>
+      <h3 className="chartTitle findingsTag">What stood out</h3>
+      <div className="cs-stat-list findings">
         {benchmarkFindings.map((f) => (
-          <div className="finding" key={f.stat}>
-            <b>{f.stat}</b>
-            <p>{f.text}</p>
+          <div className="cs-stat-row" key={f.stat}>
+            <span className="cs-stat-number">{f.stat}</span>
+            <p className="cs-stat-text">{f.text}</p>
           </div>
         ))}
       </div>
-      <a className="inlineLink" href={links.bearclaw} target="_blank" rel="noreferrer">See the full results, method, and examples in BEARCLAW<ExtArrow /></a>
+      <a className="cs-link" href={links.bearclaw} target="_blank" rel="noreferrer">See the full results, method, and examples in BEARCLAW<ExtArrow /></a>
     </section>
   );
 }
 
 function Cta() {
   return (
-    <div className="cta">
-      <span className="ctaText">Read how FACTS was built, or see it used in a benchmark:</span>
-      <div className="ctaLinks">
-        <a href={links.framework} target="_blank" rel="noreferrer">From FATE to FACTS<ExtArrow /></a>
-        <a href={links.bearclaw} target="_blank" rel="noreferrer">BEARCLAW benchmark<ExtArrow /></a>
+    <div className="cs-cta ctaBand">
+      <span className="cs-cta-title">Read how FACTS was built, or see it used in a benchmark:</span>
+      <div className="cs-cta-links">
+        <a className="cs-link" href={links.framework} target="_blank" rel="noreferrer">From FATE to FACTS<ExtArrow /></a>
+        <a className="cs-link" href={links.bearclaw} target="_blank" rel="noreferrer">BEARCLAW<ExtArrow /></a>
       </div>
     </div>
   );
